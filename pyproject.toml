@@ -1,0 +1,47 @@
+[project]
+name = "gift-radar"
+version = "0.5.0"
+description = "Read-only, history-first Telegram collectible market research"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "pydantic-settings>=2.8,<3",
+  "sqlalchemy[asyncio]>=2.0.38,<3",
+  "asyncpg>=0.30,<1",
+  "alembic>=1.15,<2",
+  "redis>=5.2,<7",
+  "httpx>=0.28,<1",
+  "structlog>=25.1,<26",
+  "kurigram==2.2.26",
+  "curl-cffi==0.16.3",
+  "catboost==1.2.10",
+  "pillow>=12.3,<13",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "pytest-asyncio>=0.25,<2", "ruff>=0.11,<1", "mypy>=1.15,<2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = ["integration: requires migrated PostgreSQL and Redis"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+ignore_missing_imports = true

@@ -1,0 +1,53 @@
+{
+  "source": "portals",
+  "capture_kind": "direct_read_only_http",
+  "observed_at": "2026-10-11T15:20:13.085065+00:00",
+  "metadata": {
+    "path": "/api/nfts/search",
+    "status": 200,
+    "elapsed_ms": 1206,
+    "received_at": "2026-10-11T15:20:13.085065+00:00",
+    "headers": {
+      "date": "2026-10-11T15:20:03+00:00",
+      "x-ratelimit-limit": "10",
+      "x-ratelimit-remaining": "9",
+      "x-ratelimit-reset": "0"
+    }
+  },
+  "complete": false,
+  "ui_price_match": true,
+  "display_currency": "GRAM",
+  "currency_evidence": "docs/evidence/phase2-portals-public-price-unit.json",
+  "data": {
+    "results": [
+      {
+        "id": "2f7f5677-346b-4116-9d86-5aed13350e0d",
+        "collection_id": "a4434643-6add-47e1-a68b-8c15b1807b75",
+        "external_collection_number": 197257,
+        "status": "listed",
+        "price": "14.99",
+        "bundle_id": null,
+        "listed_at": "2026-10-11T15:12:37.988985+00:00",
+        "unlocks_at": "2026-02-14T01:46:32+00:00",
+        "attributes": [
+          {
+            "type": "model",
+            "value": "Divine Justice",
+            "rarity_per_mille": "1.5"
+          },
+          {
+            "type": "symbol",
+            "value": "Cupcake",
+            "rarity_per_mille": "0.2"
+          },
+          {
+            "type": "backdrop",
+            "value": "Roman Silver",
+            "rarity_per_mille": "1.5"
+          }
+        ]
+      }
+    ],
+    "total_count": 0
+  }
+}

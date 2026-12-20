@@ -1,0 +1,26 @@
+{
+  "name": "flipmaxxingbot",
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@tgcloud/cli": "^0.2.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  },
+  "scripts": {
+    "deploy": "npm run build && tgcloud push",
+    "status": "tgcloud status",
+    "run": "tgcloud run",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "type": "module"
+}

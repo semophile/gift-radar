@@ -1,0 +1,646 @@
+{
+  "sanitized": true,
+  "source": "payments.getUniqueStarGiftValueInfo",
+  "items": [
+    {
+      "telegram_slug": "libertyfigure-32615",
+      "telegram_gift_id": "5931455895698409086",
+      "collection_id": "5999298447486747746",
+      "number": 32615,
+      "observed_at": "2026-10-12T00:26:51.146902+00:00",
+      "ingested_at": "2026-10-12T00:26:51.147080+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "libertyfigure-32615",
+        "observed_at": "2026-10-12T00:26:51.146902Z",
+        "currency": "RUB",
+        "value_minor": 245000,
+        "value_is_average": true,
+        "initial_sale_at": "2026-07-05T04:41:34Z",
+        "initial_sale_stars": 300,
+        "initial_sale_price_minor": 39500,
+        "floor_price_minor": 71800,
+        "average_price_minor": 245000,
+        "listed_count": 29720,
+        "fragment_listed_count": 3074
+      },
+      "reported_last_sale": {
+        "event_at": "2026-10-11T21:08:08+00:00",
+        "price_minor": 98400,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "victorymedal-83690",
+      "telegram_gift_id": "5783061167849080219",
+      "collection_id": "5830340739074097859",
+      "number": 83690,
+      "observed_at": "2026-10-12T00:26:54.321425+00:00",
+      "ingested_at": "2026-10-12T00:26:54.321551+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "victorymedal-83690",
+        "observed_at": "2026-10-12T00:26:54.321425Z",
+        "currency": "RUB",
+        "value_minor": 155500,
+        "value_is_average": true,
+        "initial_sale_at": "2026-02-07T13:20:47Z",
+        "initial_sale_stars": 325,
+        "initial_sale_price_minor": 42800,
+        "floor_price_minor": 63600,
+        "average_price_minor": 155500,
+        "listed_count": 9576,
+        "fragment_listed_count": 2337
+      },
+      "reported_last_sale": {
+        "event_at": "2026-05-04T19:15:32+00:00",
+        "price_minor": 66500,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "snoopdogg-207257",
+      "telegram_gift_id": "6014761609652601843",
+      "collection_id": "6014591077976114307",
+      "number": 207257,
+      "observed_at": "2026-10-12T00:26:57.463883+00:00",
+      "ingested_at": "2026-10-12T00:26:57.463998+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "snoopdogg-207257",
+        "observed_at": "2026-10-12T00:26:57.463883Z",
+        "currency": "RUB",
+        "value_minor": 170600,
+        "value_is_average": true,
+        "initial_sale_at": "2025-07-10T16:09:03Z",
+        "initial_sale_stars": 225,
+        "initial_sale_price_minor": 29700,
+        "floor_price_minor": 63800,
+        "average_price_minor": 170600,
+        "listed_count": 36141,
+        "fragment_listed_count": 5588
+      },
+      "reported_last_sale": {
+        "event_at": "2026-08-17T15:25:12+00:00",
+        "price_minor": 98700,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "freshsocks-95874",
+      "telegram_gift_id": "5902054138727891981",
+      "collection_id": "5895603153683874485",
+      "number": 95874,
+      "observed_at": "2026-10-12T00:27:00.608511+00:00",
+      "ingested_at": "2026-10-12T00:27:00.608631+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "freshsocks-95874",
+        "observed_at": "2026-10-12T00:27:00.608511Z",
+        "currency": "RUB",
+        "value_minor": 101800,
+        "value_is_average": true,
+        "initial_sale_at": "2025-09-07T14:40:07Z",
+        "initial_sale_stars": 125,
+        "initial_sale_price_minor": 16500,
+        "floor_price_minor": 61400,
+        "average_price_minor": 101800,
+        "listed_count": 9564,
+        "fragment_listed_count": 1044
+      },
+      "reported_last_sale": {
+        "event_at": "2026-10-11T12:12:26+00:00",
+        "price_minor": 59400,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "snoopdogg-580686",
+      "telegram_gift_id": "5904411289794380625",
+      "collection_id": "6014591077976114307",
+      "number": 580686,
+      "observed_at": "2026-10-12T00:27:03.749031+00:00",
+      "ingested_at": "2026-10-12T00:27:03.749178+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "snoopdogg-580686",
+        "observed_at": "2026-10-12T00:27:03.749031Z",
+        "currency": "RUB",
+        "value_minor": 170600,
+        "value_is_average": true,
+        "initial_sale_at": "2026-03-21T12:55:49Z",
+        "initial_sale_stars": 225,
+        "initial_sale_price_minor": 29700,
+        "floor_price_minor": 63800,
+        "average_price_minor": 170600,
+        "listed_count": 36141,
+        "fragment_listed_count": 5588
+      },
+      "reported_last_sale": null,
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "libertyfigure-221994",
+      "telegram_gift_id": "5938277235772360020",
+      "collection_id": "5999298447486747746",
+      "number": 221994,
+      "observed_at": "2026-10-12T00:27:06.877974+00:00",
+      "ingested_at": "2026-10-12T00:27:06.878086+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "libertyfigure-221994",
+        "observed_at": "2026-10-12T00:27:06.877974Z",
+        "currency": "RUB",
+        "value_minor": 245000,
+        "value_is_average": true,
+        "initial_sale_at": "2026-07-07T14:45:21Z",
+        "initial_sale_stars": 300,
+        "initial_sale_price_minor": 39500,
+        "floor_price_minor": 71800,
+        "average_price_minor": 245000,
+        "listed_count": 29720,
+        "fragment_listed_count": 3074
+      },
+      "reported_last_sale": {
+        "event_at": "2026-07-07T16:14:03+00:00",
+        "price_minor": 43800,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "luckylocket-23595",
+      "telegram_gift_id": "5936155951424865811",
+      "collection_id": "5872744075014177223",
+      "number": 23595,
+      "observed_at": "2026-10-12T00:27:10.125817+00:00",
+      "ingested_at": "2026-10-12T00:27:10.125948+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "luckylocket-23595",
+        "observed_at": "2026-10-12T00:27:10.125817Z",
+        "currency": "RUB",
+        "value_minor": 495200,
+        "value_is_average": true,
+        "initial_sale_at": "2026-10-11T18:08:40Z",
+        "initial_sale_stars": 550,
+        "initial_sale_price_minor": 72400,
+        "floor_price_minor": null,
+        "average_price_minor": 495200,
+        "listed_count": 1446,
+        "fragment_listed_count": null
+      },
+      "reported_last_sale": null,
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "snoopdogg-227267",
+      "telegram_gift_id": "6014695522990818225",
+      "collection_id": "6014591077976114307",
+      "number": 227267,
+      "observed_at": "2026-10-12T00:27:13.260091+00:00",
+      "ingested_at": "2026-10-12T00:27:13.260209+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "snoopdogg-227267",
+        "observed_at": "2026-10-12T00:27:13.260091Z",
+        "currency": "RUB",
+        "value_minor": 170600,
+        "value_is_average": true,
+        "initial_sale_at": "2025-07-10T16:20:00Z",
+        "initial_sale_stars": 225,
+        "initial_sale_price_minor": 29700,
+        "floor_price_minor": 63800,
+        "average_price_minor": 170600,
+        "listed_count": 36141,
+        "fragment_listed_count": 5588
+      },
+      "reported_last_sale": {
+        "event_at": "2026-10-03T05:01:13+00:00",
+        "price_minor": 66500,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "libertyfigure-180697",
+      "telegram_gift_id": "5934040774520865973",
+      "collection_id": "5999298447486747746",
+      "number": 180697,
+      "observed_at": "2026-10-12T00:27:16.397770+00:00",
+      "ingested_at": "2026-10-12T00:27:16.397871+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "libertyfigure-180697",
+        "observed_at": "2026-10-12T00:27:16.397770Z",
+        "currency": "RUB",
+        "value_minor": 245000,
+        "value_is_average": true,
+        "initial_sale_at": "2026-07-05T15:47:17Z",
+        "initial_sale_stars": 300,
+        "initial_sale_price_minor": 39500,
+        "floor_price_minor": 71800,
+        "average_price_minor": 245000,
+        "listed_count": 29720,
+        "fragment_listed_count": 3074
+      },
+      "reported_last_sale": {
+        "event_at": "2026-09-04T17:16:46+00:00",
+        "price_minor": 89200,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "freshsocks-165329",
+      "telegram_gift_id": "5782636734885922474",
+      "collection_id": "5895603153683874485",
+      "number": 165329,
+      "observed_at": "2026-10-12T00:27:19.541174+00:00",
+      "ingested_at": "2026-10-12T00:27:19.541288+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "freshsocks-165329",
+        "observed_at": "2026-10-12T00:27:19.541174Z",
+        "currency": "RUB",
+        "value_minor": 101800,
+        "value_is_average": true,
+        "initial_sale_at": "2026-08-21T19:31:17Z",
+        "initial_sale_stars": 125,
+        "initial_sale_price_minor": 16500,
+        "floor_price_minor": 61400,
+        "average_price_minor": 101800,
+        "listed_count": 9563,
+        "fragment_listed_count": 1044
+      },
+      "reported_last_sale": {
+        "event_at": "2026-10-06T23:23:18+00:00",
+        "price_minor": 54600,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "libertyfigure-32615",
+      "telegram_gift_id": "5931455895698409086",
+      "collection_id": "5999298447486747746",
+      "number": 32615,
+      "observed_at": "2026-10-12T00:27:22.673669+00:00",
+      "ingested_at": "2026-10-12T00:27:22.673779+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "libertyfigure-32615",
+        "observed_at": "2026-10-12T00:27:22.673669Z",
+        "currency": "RUB",
+        "value_minor": 245000,
+        "value_is_average": true,
+        "initial_sale_at": "2026-07-05T04:41:34Z",
+        "initial_sale_stars": 300,
+        "initial_sale_price_minor": 39500,
+        "floor_price_minor": 71800,
+        "average_price_minor": 245000,
+        "listed_count": 29720,
+        "fragment_listed_count": 3074
+      },
+      "reported_last_sale": {
+        "event_at": "2026-10-11T21:08:08+00:00",
+        "price_minor": 98400,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "victorymedal-83690",
+      "telegram_gift_id": "5783061167849080219",
+      "collection_id": "5830340739074097859",
+      "number": 83690,
+      "observed_at": "2026-10-12T00:27:25.811168+00:00",
+      "ingested_at": "2026-10-12T00:27:25.811273+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "victorymedal-83690",
+        "observed_at": "2026-10-12T00:27:25.811168Z",
+        "currency": "RUB",
+        "value_minor": 155500,
+        "value_is_average": true,
+        "initial_sale_at": "2026-02-07T13:20:47Z",
+        "initial_sale_stars": 325,
+        "initial_sale_price_minor": 42800,
+        "floor_price_minor": 63600,
+        "average_price_minor": 155500,
+        "listed_count": 9576,
+        "fragment_listed_count": 2337
+      },
+      "reported_last_sale": {
+        "event_at": "2026-05-04T19:15:32+00:00",
+        "price_minor": 66500,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "snoopdogg-207257",
+      "telegram_gift_id": "6014761609652601843",
+      "collection_id": "6014591077976114307",
+      "number": 207257,
+      "observed_at": "2026-10-12T00:27:29.515199+00:00",
+      "ingested_at": "2026-10-12T00:27:29.515370+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "snoopdogg-207257",
+        "observed_at": "2026-10-12T00:27:29.515199Z",
+        "currency": "RUB",
+        "value_minor": 170600,
+        "value_is_average": true,
+        "initial_sale_at": "2025-07-10T16:09:03Z",
+        "initial_sale_stars": 225,
+        "initial_sale_price_minor": 29700,
+        "floor_price_minor": 63800,
+        "average_price_minor": 170600,
+        "listed_count": 36141,
+        "fragment_listed_count": 5588
+      },
+      "reported_last_sale": {
+        "event_at": "2026-08-17T15:25:12+00:00",
+        "price_minor": 98700,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "freshsocks-95874",
+      "telegram_gift_id": "5902054138727891981",
+      "collection_id": "5895603153683874485",
+      "number": 95874,
+      "observed_at": "2026-10-12T00:27:32.657311+00:00",
+      "ingested_at": "2026-10-12T00:27:32.657422+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "freshsocks-95874",
+        "observed_at": "2026-10-12T00:27:32.657311Z",
+        "currency": "RUB",
+        "value_minor": 101800,
+        "value_is_average": true,
+        "initial_sale_at": "2025-09-07T14:40:07Z",
+        "initial_sale_stars": 125,
+        "initial_sale_price_minor": 16500,
+        "floor_price_minor": 61400,
+        "average_price_minor": 101800,
+        "listed_count": 9563,
+        "fragment_listed_count": 1044
+      },
+      "reported_last_sale": {
+        "event_at": "2026-10-11T12:12:26+00:00",
+        "price_minor": 59400,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "snoopdogg-580686",
+      "telegram_gift_id": "5904411289794380625",
+      "collection_id": "6014591077976114307",
+      "number": 580686,
+      "observed_at": "2026-10-12T00:27:35.801346+00:00",
+      "ingested_at": "2026-10-12T00:27:35.801476+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "snoopdogg-580686",
+        "observed_at": "2026-10-12T00:27:35.801346Z",
+        "currency": "RUB",
+        "value_minor": 170600,
+        "value_is_average": true,
+        "initial_sale_at": "2026-03-21T12:55:49Z",
+        "initial_sale_stars": 225,
+        "initial_sale_price_minor": 29700,
+        "floor_price_minor": 63800,
+        "average_price_minor": 170600,
+        "listed_count": 36141,
+        "fragment_listed_count": 5588
+      },
+      "reported_last_sale": null,
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "libertyfigure-221994",
+      "telegram_gift_id": "5938277235772360020",
+      "collection_id": "5999298447486747746",
+      "number": 221994,
+      "observed_at": "2026-10-12T00:27:38.940851+00:00",
+      "ingested_at": "2026-10-12T00:27:38.940975+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "libertyfigure-221994",
+        "observed_at": "2026-10-12T00:27:38.940851Z",
+        "currency": "RUB",
+        "value_minor": 245000,
+        "value_is_average": true,
+        "initial_sale_at": "2026-07-07T14:45:21Z",
+        "initial_sale_stars": 300,
+        "initial_sale_price_minor": 39500,
+        "floor_price_minor": 71800,
+        "average_price_minor": 245000,
+        "listed_count": 29720,
+        "fragment_listed_count": 3074
+      },
+      "reported_last_sale": {
+        "event_at": "2026-07-07T16:14:03+00:00",
+        "price_minor": 43800,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "luckylocket-23595",
+      "telegram_gift_id": "5936155951424865811",
+      "collection_id": "5872744075014177223",
+      "number": 23595,
+      "observed_at": "2026-10-12T00:27:42.089310+00:00",
+      "ingested_at": "2026-10-12T00:27:42.089452+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "luckylocket-23595",
+        "observed_at": "2026-10-12T00:27:42.089310Z",
+        "currency": "RUB",
+        "value_minor": 495200,
+        "value_is_average": true,
+        "initial_sale_at": "2026-10-11T18:08:40Z",
+        "initial_sale_stars": 550,
+        "initial_sale_price_minor": 72400,
+        "floor_price_minor": null,
+        "average_price_minor": 495200,
+        "listed_count": 1446,
+        "fragment_listed_count": null
+      },
+      "reported_last_sale": null,
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "snoopdogg-227267",
+      "telegram_gift_id": "6014695522990818225",
+      "collection_id": "6014591077976114307",
+      "number": 227267,
+      "observed_at": "2026-10-12T00:27:45.229989+00:00",
+      "ingested_at": "2026-10-12T00:27:45.230111+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "snoopdogg-227267",
+        "observed_at": "2026-10-12T00:27:45.229989Z",
+        "currency": "RUB",
+        "value_minor": 170600,
+        "value_is_average": true,
+        "initial_sale_at": "2025-07-10T16:20:00Z",
+        "initial_sale_stars": 225,
+        "initial_sale_price_minor": 29700,
+        "floor_price_minor": 63800,
+        "average_price_minor": 170600,
+        "listed_count": 36141,
+        "fragment_listed_count": 5588
+      },
+      "reported_last_sale": {
+        "event_at": "2026-10-03T05:01:13+00:00",
+        "price_minor": 66500,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "libertyfigure-180697",
+      "telegram_gift_id": "5934040774520865973",
+      "collection_id": "5999298447486747746",
+      "number": 180697,
+      "observed_at": "2026-10-12T00:27:48.384289+00:00",
+      "ingested_at": "2026-10-12T00:27:48.384406+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "libertyfigure-180697",
+        "observed_at": "2026-10-12T00:27:48.384289Z",
+        "currency": "RUB",
+        "value_minor": 245000,
+        "value_is_average": true,
+        "initial_sale_at": "2026-07-05T15:47:17Z",
+        "initial_sale_stars": 300,
+        "initial_sale_price_minor": 39500,
+        "floor_price_minor": 71800,
+        "average_price_minor": 245000,
+        "listed_count": 29720,
+        "fragment_listed_count": 3074
+      },
+      "reported_last_sale": {
+        "event_at": "2026-09-04T17:16:46+00:00",
+        "price_minor": 89200,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    },
+    {
+      "telegram_slug": "freshsocks-165329",
+      "telegram_gift_id": "5782636734885922474",
+      "collection_id": "5895603153683874485",
+      "number": 165329,
+      "observed_at": "2026-10-12T00:27:51.518089+00:00",
+      "ingested_at": "2026-10-12T00:27:51.518206+00:00",
+      "estimates": {
+        "source": "telegram",
+        "telegram_slug": "freshsocks-165329",
+        "observed_at": "2026-10-12T00:27:51.518089Z",
+        "currency": "RUB",
+        "value_minor": 101800,
+        "value_is_average": true,
+        "initial_sale_at": "2026-08-21T19:31:17Z",
+        "initial_sale_stars": 125,
+        "initial_sale_price_minor": 16500,
+        "floor_price_minor": 61400,
+        "average_price_minor": 101800,
+        "listed_count": 9564,
+        "fragment_listed_count": 1044
+      },
+      "reported_last_sale": {
+        "event_at": "2026-10-06T23:23:18+00:00",
+        "price_minor": 54600,
+        "currency": "RUB",
+        "last_sale_on_fragment": false
+      },
+      "quality": {
+        "complete_sales_history": false,
+        "native_execution_price_known": false
+      }
+    }
+  ]
+}

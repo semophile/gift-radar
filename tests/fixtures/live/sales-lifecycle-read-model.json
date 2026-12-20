@@ -1,0 +1,178 @@
+{
+  "sanitized": true,
+  "read_model_not_raw_rpc_response": true,
+  "as_of": "2026-10-12T01:08:00Z",
+  "collection_id": "5895603153683874485",
+  "items": [
+    {
+      "gift_id": "064bf013-77d6-45c7-9a9f-1a90edc7e88e",
+      "listing_id": "01220507-92c5-456e-8ea0-51e21b8cd296",
+      "source_listing_id": "5850417778447615573:TON",
+      "slug": null,
+      "collection_id": "5895603153683874485",
+      "source": "telegram",
+      "currency": "TON",
+      "attributes": {
+        "model": "Loyalty",
+        "symbol": "Watermelon",
+        "backdrop": "Pacific Cyan"
+      },
+      "first_seen_at": "2026-10-11T23:10:07.475465Z",
+      "first_known_at": "2026-10-11T23:10:08.650477Z",
+      "last_seen_at": "2026-10-11T23:15:27.437581Z",
+      "listing_price": "6.350000000",
+      "current_listing_state": "STALE_LAST_OBSERVATION",
+      "classifications": [
+        "STALE_OBSERVATION"
+      ],
+      "official_last_sale_event_at": null,
+      "official_last_sale_currency": null,
+      "official_last_sale_price_minor": null,
+      "ingested_at": "2026-10-11T23:15:27.657056Z",
+      "limitations": [
+        "observed_coverage_not_full_market",
+        "first_seen_not_actual_listing_start",
+        "discrete_observations_not_continuous_availability_proof",
+        "price_changed_at_is_observation_time_not_proven_repricing_event_time",
+        "partial_or_unknown_scans",
+        "stale_listing_observation"
+      ]
+    },
+    {
+      "gift_id": "a10938d2-baff-4c53-93d7-0bfad0c28e3b",
+      "listing_id": "01c697d2-1b7a-48a5-8931-cee2085b5f6f",
+      "source_listing_id": "5823693242096420522:TON",
+      "slug": null,
+      "collection_id": "5895603153683874485",
+      "source": "telegram",
+      "currency": "TON",
+      "attributes": {
+        "model": "Rebel Spirit",
+        "symbol": "Bascinet",
+        "backdrop": "Ranger Green"
+      },
+      "first_seen_at": "2026-10-11T17:45:06.561658Z",
+      "first_known_at": "2026-10-11T17:45:07.770799Z",
+      "last_seen_at": "2026-10-11T17:50:27.736292Z",
+      "listing_price": "10.790000000",
+      "current_listing_state": "STALE_LAST_OBSERVATION",
+      "classifications": [
+        "STALE_OBSERVATION"
+      ],
+      "official_last_sale_event_at": null,
+      "official_last_sale_currency": null,
+      "official_last_sale_price_minor": null,
+      "ingested_at": "2026-10-11T17:50:27.906479Z",
+      "limitations": [
+        "observed_coverage_not_full_market",
+        "first_seen_not_actual_listing_start",
+        "discrete_observations_not_continuous_availability_proof",
+        "price_changed_at_is_observation_time_not_proven_repricing_event_time",
+        "partial_or_unknown_scans",
+        "stale_listing_observation"
+      ]
+    },
+    {
+      "gift_id": "71ade91c-7c70-47a4-a2b0-c145653b9615",
+      "listing_id": "01c8e905-d0f0-4e1f-ab35-728f03a79cab",
+      "source_listing_id": "01a00a3f-5009-71e4-a68d-d5218e66bec8",
+      "slug": null,
+      "collection_id": "5895603153683874485",
+      "source": "portals",
+      "currency": "TON",
+      "attributes": {
+        "model": "Garfield",
+        "symbol": "Wasp",
+        "backdrop": "Gunmetal"
+      },
+      "first_seen_at": "2026-10-11T15:22:09.146416Z",
+      "first_known_at": "2026-10-11T15:22:09.346084Z",
+      "last_seen_at": "2026-10-12T00:31:22.933653Z",
+      "listing_price": "7.980000000",
+      "current_listing_state": "STALE_LAST_OBSERVATION",
+      "classifications": [
+        "STALE_OBSERVATION"
+      ],
+      "official_last_sale_event_at": null,
+      "official_last_sale_currency": null,
+      "official_last_sale_price_minor": null,
+      "ingested_at": "2026-10-12T00:31:23.033555Z",
+      "limitations": [
+        "observed_coverage_not_full_market",
+        "first_seen_not_actual_listing_start",
+        "discrete_observations_not_continuous_availability_proof",
+        "price_changed_at_is_observation_time_not_proven_repricing_event_time",
+        "partial_or_unknown_scans",
+        "stale_listing_observation"
+      ]
+    },
+    {
+      "gift_id": "f7ac6c7c-c92e-4f5f-9ddf-fa9484ba98ad",
+      "listing_id": "01ce34e8-1fd9-4cf2-9103-57ca76952709",
+      "source_listing_id": "01a1286c-7c06-7f16-87fa-fcb20553be72",
+      "slug": null,
+      "collection_id": "5895603153683874485",
+      "source": "portals",
+      "currency": "TON",
+      "attributes": {
+        "model": "Black Panther",
+        "symbol": "Lavender",
+        "backdrop": "Electric Purple"
+      },
+      "first_seen_at": "2026-10-11T17:44:57.794714Z",
+      "first_known_at": "2026-10-11T17:44:59.636000Z",
+      "last_seen_at": "2026-10-11T17:44:57.794714Z",
+      "listing_price": "5.500000000",
+      "current_listing_state": "STALE_LAST_OBSERVATION",
+      "classifications": [
+        "STALE_OBSERVATION"
+      ],
+      "official_last_sale_event_at": null,
+      "official_last_sale_currency": null,
+      "official_last_sale_price_minor": null,
+      "ingested_at": "2026-10-11T17:44:59.636000Z",
+      "limitations": [
+        "observed_coverage_not_full_market",
+        "first_seen_not_actual_listing_start",
+        "discrete_observations_not_continuous_availability_proof",
+        "price_changed_at_is_observation_time_not_proven_repricing_event_time",
+        "partial_or_unknown_scans",
+        "stale_listing_observation"
+      ]
+    },
+    {
+      "gift_id": "bd4128c7-baf6-4cec-90a9-f90e5cd0ba3b",
+      "listing_id": "022d97a1-0088-4c58-8f69-409bd790ba8f",
+      "source_listing_id": "96676dd2-8e9b-43ca-a87a-db803b40c4ac",
+      "slug": null,
+      "collection_id": "5895603153683874485",
+      "source": "portals",
+      "currency": "TON",
+      "attributes": {
+        "model": "Towelie",
+        "symbol": "Bowler Hat",
+        "backdrop": "Lavender"
+      },
+      "first_seen_at": "2026-10-11T15:22:09.146416Z",
+      "first_known_at": "2026-10-11T15:22:09.432219Z",
+      "last_seen_at": "2026-10-12T00:04:20.824296Z",
+      "listing_price": "12.100000000",
+      "current_listing_state": "STALE_LAST_OBSERVATION",
+      "classifications": [
+        "STALE_OBSERVATION"
+      ],
+      "official_last_sale_event_at": null,
+      "official_last_sale_currency": null,
+      "official_last_sale_price_minor": null,
+      "ingested_at": "2026-10-12T00:04:22.111247Z",
+      "limitations": [
+        "observed_coverage_not_full_market",
+        "first_seen_not_actual_listing_start",
+        "discrete_observations_not_continuous_availability_proof",
+        "price_changed_at_is_observation_time_not_proven_repricing_event_time",
+        "partial_or_unknown_scans",
+        "stale_listing_observation"
+      ]
+    }
+  ]
+}

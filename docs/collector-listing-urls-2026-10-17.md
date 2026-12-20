@@ -1,0 +1,9 @@
+# Exact collector listing URLs — 2026-10-17
+
+New observations persist listing_url and provenance.listing_url_basis. Existing repository ingestion already persists that field in append-only ListingSnapshot; no schema change or historical backfill.
+
+- Tonnel: https://t.me/tonnel_network_bot/gift?startapp={native gift_id}. Primary source: https://t.me/s/TonnelGift?before=1046589 (e.g. Victory Medal #61467 ->9527126; Astral Shard #320 ->6773153). Source channel https://t.me/s/tonnel_en?before=731 also publishes the gift route. Use gift_id, never gift_num, collection/name or referral/user IDs. Only positive native IDs supported by this contract. Alerts allow exactly that bot/path and sole numeric startapp parameter; credentials/referral/arbitrary queries remain rejected.
+- Getgems: prefer exact matching provider URL; otherwise verified https://getgems.io/collection/{collectionAddress}/{address}. Both are already validated native friendly addresses in normalize; collectionAddress must match verified scope. Existing proof: docs/evidence/telegram-alerts-url-contract-20261015.json.
+- Portals: exact matching provider listing_url/listingUrl/marketplace_url/marketplaceUrl/url only. No derived route added: reviewed current fixtures contain no listing URL, and referral mini-app links are not exact listing links. Missing value remains null with exact_listing_url_unavailable.
+
+URLs must be HTTPS, trusted source host, match native ID, contain no credentials/fragments/arbitrary query/API or mutation path. Image/metadata URLs are not used. Derived routes are open-only; no market requests or writes added. WATCH, freshness, identity, thresholds and PAPER ONLY unchanged. Tests/live checks not run per user's instruction to finish without checks. Runtime loading requires existing collectors/bot to reload code; no second collector.

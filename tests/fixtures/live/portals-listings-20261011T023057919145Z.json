@@ -1,0 +1,106 @@
+{
+  "source": "portals",
+  "origin": "https://portal-market.com",
+  "endpoint": "/api/nfts/search",
+  "capture_kind": "direct_read_only_http",
+  "complete": false,
+  "observed_at": "2026-10-11T02:30:54.540149+00:00",
+  "metadata": {
+    "path": "/api/nfts/search",
+    "status": 200,
+    "elapsed_ms": 1319,
+    "received_at": "2026-10-11T02:30:54.540149+00:00",
+    "headers": {
+      "date": "2026-10-11T02:30:44+00:00",
+      "x-ratelimit-limit": "10",
+      "x-ratelimit-remaining": "9",
+      "x-ratelimit-reset": "0"
+    }
+  },
+  "data": {
+    "results": [
+      {
+        "id": "01a11f5b-b2e9-7f3b-8132-3e666043d008",
+        "collection_id": "2d691bb8-b064-4a54-97df-86cc9bd12672",
+        "external_collection_number": 1549,
+        "status": "listed",
+        "price": "79.9",
+        "bundle_id": null,
+        "listed_at": "2026-10-11T02:30:07.216406+00:00",
+        "unlocks_at": "2026-10-09T06:31:04+00:00",
+        "attributes": [
+          {
+            "type": "model",
+            "value": "Zeus",
+            "rarity_per_mille": 2
+          },
+          {
+            "type": "symbol",
+            "value": "High Hat",
+            "rarity_per_mille": "0.3"
+          },
+          {
+            "type": "backdrop",
+            "value": "Gunmetal",
+            "rarity_per_mille": 1
+          }
+        ]
+      },
+      {
+        "id": "01a11f7c-a115-7ad6-bce6-ea52d34de473",
+        "collection_id": "2d691bb8-b064-4a54-97df-86cc9bd12672",
+        "external_collection_number": 2390,
+        "status": "listed",
+        "price": "49.9",
+        "bundle_id": null,
+        "listed_at": "2026-10-11T02:30:07.216472+00:00",
+        "unlocks_at": "2026-10-09T07:07:02+00:00",
+        "attributes": [
+          {
+            "type": "model",
+            "value": "Secret Key",
+            "rarity_per_mille": 3
+          },
+          {
+            "type": "symbol",
+            "value": "Sword",
+            "rarity_per_mille": "0.2"
+          },
+          {
+            "type": "backdrop",
+            "value": "Celtic Blue",
+            "rarity_per_mille": "1.5"
+          }
+        ]
+      },
+      {
+        "id": "01a12001-9a0e-79ff-9d14-373365f55ca3",
+        "collection_id": "2d691bb8-b064-4a54-97df-86cc9bd12672",
+        "external_collection_number": 6616,
+        "status": "listed",
+        "price": "119.9",
+        "bundle_id": null,
+        "listed_at": "2026-10-11T02:30:19.433879+00:00",
+        "unlocks_at": "2026-10-09T13:47:17+00:00",
+        "attributes": [
+          {
+            "type": "model",
+            "value": "The Legend",
+            "rarity_per_mille": "1.5"
+          },
+          {
+            "type": "symbol",
+            "value": "Fish Skeleton",
+            "rarity_per_mille": "0.4"
+          },
+          {
+            "type": "backdrop",
+            "value": "Midnight Blue",
+            "rarity_per_mille": "1.2"
+          }
+        ]
+      }
+    ],
+    "total_count": 0
+  }
+}

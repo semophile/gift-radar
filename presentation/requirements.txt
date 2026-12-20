@@ -1,0 +1,2 @@
+# Presentation-only dependency; Radar core does not import it.
+cryptography>=46,<48

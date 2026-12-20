@@ -1,0 +1,35 @@
+[Unit]
+Description=Gift Radar paper learning, research and TONAPI shadow worker
+After=network-online.target postgresql.service gift-radar-collector.service
+Wants=network-online.target
+Requires=postgresql.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=giftradar
+Group=giftradar
+WorkingDirectory=/opt/gift-radar/current
+Environment=APP_MODE=paper COLLECTORS_ENABLED=false LEARNING_ENABLED=true
+Environment=OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 TZ=UTC
+ExecStart=/opt/gift-radar/venv/bin/python -m uvicorn app.learning.service:create_app --factory --host 127.0.0.1 --port 8001 --workers 1 --log-level warning --no-access-log
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=45
+KillMode=control-group
+Nice=10
+CPUWeight=30
+CPUQuota=70%
+IOWeight=20
+MemoryHigh=450M
+MemoryMax=700M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StateDirectory=gift-radar
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

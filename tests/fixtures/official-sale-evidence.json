@@ -1,0 +1,50 @@
+{
+  "fixture_kind": "synthetic_official_transition_no_transactions_or_accounts",
+  "baseline_observed_at": "2026-10-10T10:00:00Z",
+  "baseline_ingested_at": "2026-10-10T10:00:01Z",
+  "baseline_last_sale_at": "2026-10-09T09:00:00Z",
+  "polls": [
+    {
+      "expected_live_transition": false,
+      "value": {
+        "telegram_slug": "SyntheticGift-1",
+        "observed_at": "2026-10-10T11:00:00Z",
+        "currency": "RUB",
+        "value_minor": 250000,
+        "initial_sale_at": "2026-01-01T00:00:00Z",
+        "initial_sale_stars": 100,
+        "initial_sale_price_minor": 10000,
+        "last_sale": {"occurred_at": "2026-10-09T09:00:00Z", "price_minor": 230000, "venue": "not_fragment"}
+      }
+    },
+    {
+      "expected_live_transition": false,
+      "value": {
+        "telegram_slug": "SyntheticGift-1",
+        "observed_at": "2026-10-10T11:10:00Z",
+        "currency": "RUB",
+        "value_minor": 250000,
+        "initial_sale_at": "2026-01-01T00:00:00Z",
+        "initial_sale_stars": 100,
+        "initial_sale_price_minor": 10000,
+        "last_sale": {"occurred_at": "2026-10-10T09:30:00Z", "price_minor": 240000, "venue": "not_fragment"}
+      }
+    },
+    {
+      "expected_live_transition": true,
+      "value": {
+        "telegram_slug": "SyntheticGift-1",
+        "observed_at": "2026-10-10T12:00:00Z",
+        "currency": "RUB",
+        "value_minor": 250000,
+        "initial_sale_at": "2026-01-01T00:00:00Z",
+        "initial_sale_stars": 100,
+        "initial_sale_price_minor": 10000,
+        "last_sale": {"occurred_at": "2026-10-10T11:15:00Z", "price_minor": 245000, "venue": "fragment"}
+      }
+    }
+  ],
+  "native_execution_currency": null,
+  "native_execution_price": null,
+  "limitations": ["fiat_provider_representation", "offers_auction_execution_not_ruled_out", "partial_coverage"]
+}

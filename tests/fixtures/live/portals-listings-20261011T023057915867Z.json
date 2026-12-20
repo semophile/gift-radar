@@ -1,0 +1,106 @@
+{
+  "source": "portals",
+  "origin": "https://portal-market.com",
+  "endpoint": "/api/nfts/search",
+  "capture_kind": "direct_read_only_http",
+  "complete": false,
+  "observed_at": "2026-10-11T02:30:48.948204+00:00",
+  "metadata": {
+    "path": "/api/nfts/search",
+    "status": 200,
+    "elapsed_ms": 2321,
+    "received_at": "2026-10-11T02:30:48.948204+00:00",
+    "headers": {
+      "date": "2026-10-11T02:30:39+00:00",
+      "x-ratelimit-limit": "10",
+      "x-ratelimit-remaining": "9",
+      "x-ratelimit-reset": "0"
+    }
+  },
+  "data": {
+    "results": [
+      {
+        "id": "01a0dd33-e300-7d33-a22b-818910c2cec6",
+        "collection_id": "5dcccebc-1977-47db-8e3e-6f92bb83c15d",
+        "external_collection_number": 136278,
+        "status": "listed",
+        "price": "16.98",
+        "bundle_id": null,
+        "listed_at": "2026-10-11T02:30:28.813540+00:00",
+        "unlocks_at": "2025-10-28T15:36:28+00:00",
+        "attributes": [
+          {
+            "type": "model",
+            "value": "SquareSocks",
+            "rarity_per_mille": "1.5"
+          },
+          {
+            "type": "symbol",
+            "value": "Beer",
+            "rarity_per_mille": "0.5"
+          },
+          {
+            "type": "backdrop",
+            "value": "Mystic Pearl",
+            "rarity_per_mille": "1.2"
+          }
+        ]
+      },
+      {
+        "id": "01a0fed5-8930-75ba-a7fe-cdea194ddb7b",
+        "collection_id": "5dcccebc-1977-47db-8e3e-6f92bb83c15d",
+        "external_collection_number": 68040,
+        "status": "listed",
+        "price": "4.3",
+        "bundle_id": null,
+        "listed_at": "2026-10-11T02:30:19.530569+00:00",
+        "unlocks_at": "2025-09-27T15:46:00+00:00",
+        "attributes": [
+          {
+            "type": "model",
+            "value": "Gingerbread",
+            "rarity_per_mille": "1.5"
+          },
+          {
+            "type": "symbol",
+            "value": "La Corona",
+            "rarity_per_mille": "0.5"
+          },
+          {
+            "type": "backdrop",
+            "value": "Azure Blue",
+            "rarity_per_mille": "1.2"
+          }
+        ]
+      },
+      {
+        "id": "01a12616-2377-7e18-9376-b054a556c41f",
+        "collection_id": "5dcccebc-1977-47db-8e3e-6f92bb83c15d",
+        "external_collection_number": 30209,
+        "status": "listed",
+        "price": "4.260476179",
+        "bundle_id": null,
+        "listed_at": "2026-10-11T02:30:35.031397+00:00",
+        "unlocks_at": "2026-10-10T13:52:26+00:00",
+        "attributes": [
+          {
+            "type": "model",
+            "value": "Intellect",
+            "rarity_per_mille": 3
+          },
+          {
+            "type": "symbol",
+            "value": "Worker Ant",
+            "rarity_per_mille": "0.2"
+          },
+          {
+            "type": "backdrop",
+            "value": "Carmine",
+            "rarity_per_mille": 1
+          }
+        ]
+      }
+    ],
+    "total_count": 0
+  }
+}

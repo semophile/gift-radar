@@ -1,0 +1,283 @@
+# Visible, read-only monitor. Windows PowerShell 5.1; ASCII UI.
+[CmdletBinding()]
+param(
+    [ValidatePattern('^http://127\.0\.0\.1:[0-9]+$')]
+    [string]$ApiBase = 'http://127.0.0.1:8000',
+    [ValidateRange(1, 3600)][int]$RefreshSeconds = 30,
+    [switch]$Once,
+    [switch]$NoClear
+)
+
+function Get-GiftRadarMonitorMutexName {
+    param([string]$WorkspacePath)
+    $identity = [IO.Path]::GetFullPath($WorkspacePath).TrimEnd('\').ToUpperInvariant()
+    $identity += '|' + [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        $hash = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($identity))).Replace('-', '')
+        return 'Local\GiftRadarVisibleMonitor-' + $hash.Substring(0, 24)
+    }
+    finally { $sha.Dispose() }
+}
+
+function Get-GiftRadarMonitorData {
+    param([string]$Base)
+    $status = $null
+    $growth = $null
+    $learning = $null
+    $sales = $null
+    $fragment = $null
+    $coverageV2 = $null
+    $watcherV2 = $null
+    $identity = $null
+    $getgems = $null
+    # Only these local read endpoints are contacted; credentials are never loaded.
+    try {
+        $candidate = Invoke-RestMethod -Uri ($Base + '/research/collector-status') -Method Get -TimeoutSec 5 -ErrorAction Stop
+        if ($null -ne $candidate.telegram -or $null -ne $candidate.portals -or $null -ne $candidate.tonnel) { $status = $candidate }
+    }
+    catch { } # Never display exception/request bodies.
+    try {
+        # Totals/source counts cover all history regardless of hours. The monitor
+        # does not use a 24h histogram, so avoid reading that unused large window.
+        $candidate = Invoke-RestMethod -Uri ($Base + '/research/dataset-growth?hours=1') -Method Get -TimeoutSec 5 -ErrorAction Stop
+        if ($null -ne $candidate.total_snapshots -and $null -ne $candidate.sources) { $growth = $candidate }
+    }
+    catch { }
+    try {
+        $learning = Invoke-RestMethod -Uri 'http://127.0.0.1:8001/learning/status' -Method Get -TimeoutSec 2 -ErrorAction Stop
+    }
+    catch { }
+    try {
+        $sales = Invoke-RestMethod -Uri ($Base + '/sales/status') -Method Get -TimeoutSec 3 -ErrorAction Stop
+    }
+    catch { }
+    try {
+        $fragment = Invoke-RestMethod -Uri ($Base + '/fragment/status') -Method Get -TimeoutSec 3 -ErrorAction Stop
+    }
+    catch { }
+    try { $coverageV2 = Invoke-RestMethod -Uri ($Base + '/coverage/status') -Method Get -TimeoutSec 8 -ErrorAction Stop } catch { }
+    try { $watcherV2 = Invoke-RestMethod -Uri ($Base + '/coverage/watcher-queue?limit=1') -Method Get -TimeoutSec 5 -ErrorAction Stop } catch { }
+    try { $identity = Invoke-RestMethod -Uri ($Base + '/identity/status') -Method Get -TimeoutSec 8 -ErrorAction Stop } catch { }
+    try { $getgems = Invoke-RestMethod -Uri ($Base + '/getgems/status') -Method Get -TimeoutSec 3 -ErrorAction Stop } catch { }
+    return [pscustomobject]@{
+        Online = ($null -ne $status -or $null -ne $growth)
+        Complete = ($null -ne $status -and $null -ne $growth -and $null -ne $learning -and $null -ne $sales -and $null -ne $fragment -and $null -ne $coverageV2 -and $null -ne $watcherV2 -and $null -ne $identity -and $null -ne $getgems)
+        Status = $status
+        Growth = $growth
+        Learning = $learning
+        Sales = $sales
+        Fragment = $fragment
+        CoverageV2 = $coverageV2
+        WatcherV2 = $watcherV2
+        Identity = $identity
+        Getgems = $getgems
+    }
+}
+
+function Format-GiftRadarTime {
+    param($Value)
+    if ($null -eq $Value -or [string]::IsNullOrWhiteSpace([string]$Value)) { return 'unknown' }
+    try { return ([DateTimeOffset]$Value).ToLocalTime().ToString('yyyy-MM-dd HH:mm:ss') }
+    catch { return 'unknown' }
+}
+
+function Format-GiftRadarAge {
+    param($Seconds)
+    if ($null -eq $Seconds) { return 'unknown' }
+    try {
+        $age = [Math]::Max(0, [double]$Seconds)
+        if ($age -lt 60) { return ('{0:0}s' -f $age) }
+        if ($age -lt 3600) { return ('{0:0.0}m' -f ($age / 60)) }
+        return ('{0:0.0}h' -f ($age / 3600))
+    }
+    catch { return 'unknown' }
+}
+
+function Get-GiftRadarCollectorHealth {
+    param($Source)
+    if ($null -eq $Source) { return [pscustomobject]@{ Label = 'UNKNOWN'; Color = 'Yellow' } }
+    if (-not $Source.worker_alive -or $Source.worker_state -eq 'stopped') {
+        return [pscustomobject]@{ Label = 'OFFLINE'; Color = 'Red' }
+    }
+    if ($Source.worker_error_code -or $Source.last_run_status -in @('failed', 'error') -or $Source.worker_state -eq 'storage_unavailable') {
+        return [pscustomobject]@{ Label = 'ERROR'; Color = 'Red' }
+    }
+    if ($Source.data_stale) { return [pscustomobject]@{ Label = 'STALE'; Color = 'Yellow' } }
+    if ($Source.worker_state -in @('cooldown', 'starting') -or $null -eq $Source.data_age_seconds) {
+        return [pscustomobject]@{ Label = 'WARNING'; Color = 'Yellow' }
+    }
+    return [pscustomobject]@{ Label = 'OK'; Color = 'Green' }
+}
+
+function Write-GiftRadarMonitor {
+    param($Data, $Baseline, $LastSuccess, [DateTime]$Started, [int]$Interval)
+    Write-Host 'GIFT RADAR - LIVE MONITOR' -ForegroundColor Cyan
+    Write-Host ('Time: {0} | Started: {1}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Started.ToString('HH:mm:ss'))
+    if ($Data.Online) {
+        Write-Host 'API: ONLINE' -ForegroundColor Green -NoNewline
+        if (-not $Data.Complete) { Write-Host ' | WARNING: some read endpoints unavailable' -ForegroundColor Yellow }
+        else { Write-Host '' }
+    }
+    else { Write-Host 'API: OFFLINE | Retrying automatically; monitor stays open.' -ForegroundColor Red }
+    Write-Host ('Last successful update: {0}' -f (Format-GiftRadarTime $LastSuccess))
+    if ($null -ne $Data.Learning) {
+        $scopes = @($Data.Learning.scopes)
+        $trained = 'unknown'
+        $validated = 'unknown'
+        if ($null -ne $Data.Learning.scopes) {
+            $trained = @($scopes | Where-Object { $_.status -eq 'EXPERIMENTAL' -or $_.status -eq 'SHADOW_VALIDATED' }).Count
+            $validated = @($scopes | Where-Object { $_.status -eq 'SHADOW_VALIDATED' }).Count
+        }
+        $historyState = if ($scopes.Count -gt 0 -and @($scopes | Where-Object { $_.status -ne 'INSUFFICIENT_HISTORY' }).Count -eq 0) { ' | INSUFFICIENT_HISTORY' } else { '' }
+        $color = if (-not $Data.Learning.worker_alive) { 'Red' } elseif ($validated -gt 0) { 'Green' } else { 'Yellow' }
+        Write-Host ('LEARNING: {0}{1} | Trained: {2} | Validated: {3} | PAPER ONLY' -f $Data.Learning.state, $historyState, $trained, $validated) -ForegroundColor $color
+    }
+    else { Write-Host 'LEARNING: OFFLINE / not started | Collector continues independently.' -ForegroundColor Yellow }
+    Write-Host ''
+    foreach ($name in @('telegram', 'portals', 'tonnel', 'getgems')) {
+        $item = $Data.Status.$name
+        Write-Host ($name.ToUpperInvariant() + ': ') -NoNewline
+        if (-not $Data.Online -or $null -eq $Data.Status) {
+            Write-Host 'UNAVAILABLE' -ForegroundColor Red
+            Write-Host '  Last run / heartbeat / freshness: unknown (API unavailable)' -ForegroundColor DarkGray
+            Write-Host '  No cached status is treated as current.' -ForegroundColor DarkGray
+            continue
+        }
+        $health = Get-GiftRadarCollectorHealth $item
+        Write-Host $health.Label -ForegroundColor $health.Color -NoNewline
+        Write-Host (' | worker={0} | scan=' -f $item.worker_state) -NoNewline
+        $scan = if ($item.last_run_status) { ([string]$item.last_run_status).ToUpperInvariant() } else { 'UNKNOWN' }
+        $scanColor = if ($scan -in @('FAILED', 'ERROR')) { 'Red' } elseif ($scan -in @('PARTIAL', 'UNKNOWN')) { 'Yellow' } else { 'Green' }
+        Write-Host $scan -ForegroundColor $scanColor
+        Write-Host ('  Last run: {0} | heartbeat: {1} | freshness: {2}' -f (Format-GiftRadarTime $item.last_run_ended_at), (Format-GiftRadarAge $item.heartbeat_age_seconds), (Format-GiftRadarAge $item.data_age_seconds))
+        Write-Host ('  Observed: {0}' -f (Format-GiftRadarTime $item.last_data_observed_at)) -NoNewline
+        # Partial scans are warnings, never proof of a complete market.
+        if ($item.error_code -or $item.worker_error_code) {
+            $code = if ($item.worker_error_code) { $item.worker_error_code } else { $item.error_code }
+            $safeCode = ([string]$code) -replace '[^a-zA-Z0-9_-]', ''
+            if ($safeCode.Length -gt 48) { $safeCode = $safeCode.Substring(0, 48) }
+            Write-Host (' | note: ' + $safeCode) -ForegroundColor $scanColor
+        }
+        else { Write-Host '' }
+    }
+    Write-Host ''
+    Write-Host 'DATASET (observations, not sales)' -ForegroundColor Cyan
+    if ($null -ne $Data.Growth) {
+        $count = [long]$Data.Growth.total_snapshots
+        $delta = if ($null -ne $Baseline) { $count - [long]$Baseline } else { 0 }
+        Write-Host ('Snapshots: {0} | Added since monitor start: {1:+0;-0;0}' -f $count.ToString('N0', [Globalization.CultureInfo]::InvariantCulture), $delta)
+        foreach ($row in @($Data.Growth.sources | Sort-Object source, currency)) {
+            Write-Host ('  {0,-9} {1,-3} {2,8} snapshots | {3,6} unique listings' -f $row.source, $row.currency, ([long]$row.snapshots).ToString('N0', [Globalization.CultureInfo]::InvariantCulture), ([long]$row.unique_listings).ToString('N0', [Globalization.CultureInfo]::InvariantCulture))
+        }
+        if ($delta -lt 0) { Write-Host 'WARNING: snapshot counter decreased; baseline was not reset.' -ForegroundColor Yellow }
+    }
+    else { Write-Host 'Snapshots / growth: unavailable until API responds.' -ForegroundColor Red }
+    Write-Host ''
+    Write-Host 'SALES EVIDENCE (observed coverage only)' -ForegroundColor Cyan
+    if ($null -ne $Data.Sales) {
+        $saleState = $Data.Sales
+        $numbers = @{}
+        foreach ($field in @('confirmed_sales_count', 'confirmed_listing_executions', 'ambiguous_delistings', 'relisted_listings')) {
+            $numbers[$field] = if ($null -ne $saleState.$field) { [string]$saleState.$field } else { 'unknown' }
+        }
+        Write-Host ('Confirmed: {0} | Listing executions: {1} | Ambiguous: {2} | Relisted: {3}' -f $numbers['confirmed_sales_count'], $numbers['confirmed_listing_executions'], $numbers['ambiguous_delistings'], $numbers['relisted_listings'])
+        Write-Host ('Historical claims: {0} | New confirmed: {1} | Executions evidence: unavailable' -f $saleState.historical_last_sale_claims, $numbers['confirmed_sales_count']) -ForegroundColor Yellow
+        $medianSale = if ($null -eq $saleState.median_time_to_sale_seconds) { 'unknown' } else { Format-GiftRadarAge $saleState.median_time_to_sale_seconds }
+        $saleModel = if ($saleState.sale_model) { ([string]$saleState.sale_model) -replace '[^A-Z_]', '' } else { 'INSUFFICIENT_HISTORY' }
+        $saleColor = if ($saleModel -eq 'SHADOW_VALIDATED') { 'Green' } else { 'Yellow' }
+        Write-Host ('Median time-to-sale: {0} | Sale model: {1}' -f $medianSale, $saleModel) -ForegroundColor $saleColor
+        $coverage = $saleState.coverage
+        if ($null -ne $coverage) {
+            $coveragePercent = if ($null -ne $coverage.coverage_fraction) { '{0:0.00}%' -f ([double]$coverage.coverage_fraction * 100) } else { 'unknown' }
+            Write-Host ('Watcher coverage: {0}/{1} gifts ({2}) | Historical claims: {3}' -f $coverage.observed_unique_gifts, $coverage.known_verified_gifts, $coveragePercent, $saleState.historical_last_sale_claims) -ForegroundColor Yellow
+            Write-Host ('Value polls: {0} | Owner polls: {1} | Last official poll: {2}' -f $saleState.provider_observations, $saleState.owner_observations, (Format-GiftRadarTime $saleState.latest_provider_observed_at))
+        }
+        if ($null -ne $saleState.sales_research) {
+            Write-Host ('Sales research: {0} | Last audit: {1} | SHADOW ONLY' -f $saleState.sales_research.state, (Format-GiftRadarTime $saleState.sales_research.last_completed_at)) -ForegroundColor Yellow
+        }
+    }
+    else { Write-Host 'Confirmed / executions / ambiguous / relisted: unknown | Sale model: unavailable' -ForegroundColor Yellow }
+    if ($null -ne $Data.Getgems -and $Data.Getgems.enabled) {
+        $gg = $Data.Getgems
+        Write-Host ('GETGEMS EVIDENCE: {0} records | Provider SOLD: {1} | Verified scopes: {2}' -f $gg.records, $gg.provider_reported_sold, $gg.verified_scopes) -ForegroundColor Cyan
+        Write-Host ('  Confirmed executions: {0} | Freshness: {1} | Partial coverage; provider reports are separate.' -f $gg.confirmed_executions, (Format-GiftRadarAge $gg.freshness_seconds)) -ForegroundColor Yellow
+    }
+    if ($null -ne $Data.CoverageV2) {
+        $c = $Data.CoverageV2
+        Write-Host ('COVERAGE: Verified {0} | Baseline {1} | >=2x {2} | >=1h {3} | >=6h {4}' -f $c.total_verified_gifts, $c.valueinfo_baseline_obtained, $c.checked_at_least_twice, $c.checked_after_1h, $c.checked_after_6h) -ForegroundColor Cyan
+        $highCoverage = if ($null -ne $c.high_priority_coverage_percent) { '{0:0.0}%' -f [double]$c.high_priority_coverage_percent } else { 'unknown' }
+        Write-Host ('  Active covered: {0}/{1} | High-priority: {2} | New baselines/h: {3}' -f $c.active_listing_gifts_with_valueinfo, $c.active_listing_gifts, $highCoverage, $c.baseline_throughput_per_hour_last_6h)
+    } else { Write-Host 'COVERAGE: unavailable' -ForegroundColor Yellow }
+    if ($null -ne $Data.WatcherV2) {
+        $w = $Data.WatcherV2
+        $watchColor = if ($w.state -eq 'budget_exhausted') { 'Yellow' } else { 'Green' }
+        Write-Host ('WATCHER: {0} | RPC {1}/{2} | Queue {3} | High {4} | Rotation {5}' -f $w.state, $w.rpc_used, $w.hourly_limit, $w.queue_size, $w.high_priority_queue, $w.rotation_queue) -ForegroundColor $watchColor
+        Write-Host ('  Oldest due: {0} | Next poll: {1}' -f (Format-GiftRadarTime $w.oldest_due_item), (Format-GiftRadarTime $w.next_allowed_poll))
+    } else { Write-Host 'WATCHER: queue unavailable' -ForegroundColor Yellow }
+    if ($null -ne $Data.Identity) {
+        $i = $Data.Identity
+        $identityColor = if ($i.conflicts -gt 0) { 'Yellow' } else { 'Green' }
+        Write-Host ('IDENTITY: Confirmed {0} | Probable {1} | Conflicts {2} | Multi-source active {3} | Fresh spreads {4}' -f $i.confirmed_mappings, $i.probable, $i.conflicts, $i.same_gift_multi_source_active, $i.fresh_simultaneous_same_gift_spreads) -ForegroundColor $identityColor
+    } else { Write-Host 'IDENTITY: unavailable' -ForegroundColor Yellow }
+    if ($null -ne $Data.Fragment) {
+        $fragmentColor = if ($Data.Fragment.stale -or $Data.Fragment.status -in @('BLOCKED', 'NETWORK_ERROR', 'NOT_STARTED')) { 'Red' } else { 'Yellow' }
+        Write-Host ('FRAGMENT: {0} | Quote proxies: {1} | Historical claims: {2}' -f $Data.Fragment.status, $Data.Fragment.source_quote_proxies, $Data.Fragment.reported_historical_claims) -ForegroundColor $fragmentColor
+        Write-Host '  Identity unverified: source observations excluded from canonical learning labels.' -ForegroundColor DarkGray
+        if ($null -ne $Data.Fragment.source_proxy_research) {
+            Write-Host ('  Ask-proxy research: {0} | Quotes: {1} | Sale probability: unknown' -f $Data.Fragment.source_proxy_research.status, $Data.Fragment.source_proxy_research.quote_count) -ForegroundColor Yellow
+        }
+    }
+    else { Write-Host 'FRAGMENT: status unavailable | Existing collectors continue.' -ForegroundColor Yellow }
+    Write-Host ''
+    Write-Host ('Refresh: every {0}s | Ctrl+C closes ONLY this monitor.' -f $Interval) -ForegroundColor DarkGray
+}
+
+# Dot-sourcing exposes functions to the launcher and smoke tests only.
+if ($MyInvocation.InvocationName -eq '.') { return }
+$ErrorActionPreference = 'Stop'
+$workspacePath = [IO.Path]::GetFullPath($PSScriptRoot)
+$mutex = New-Object Threading.Mutex($false, (Get-GiftRadarMonitorMutexName $workspacePath))
+$ownsMutex = $false
+try {
+    try { $ownsMutex = $mutex.WaitOne(0) }
+    catch [Threading.AbandonedMutexException] { $ownsMutex = $true }
+    if (-not $ownsMutex) {
+        # Protect direct -NoExit -File invocations from leaving a second shell.
+        $mutex.Dispose()
+        [Environment]::Exit(0)
+    }
+    try {
+        $Host.UI.RawUI.WindowTitle = 'Gift Radar - Live Monitor'
+        $raw = $Host.UI.RawUI
+        $size = $raw.WindowSize
+        $size.Width = [Math]::Min(104, $raw.MaxPhysicalWindowSize.Width)
+        $size.Height = [Math]::Min(48, $raw.MaxPhysicalWindowSize.Height)
+        $buffer = $raw.BufferSize
+        $buffer.Width = [Math]::Max($buffer.Width, $size.Width)
+        $buffer.Height = [Math]::Max($buffer.Height, $size.Height)
+        $raw.BufferSize = $buffer
+        $raw.WindowSize = $size
+    }
+    catch { } # Windows Terminal can manage the size itself.
+    $baseline = $null
+    $lastSuccess = $null
+    $started = Get-Date
+    do {
+        $cycle = [Diagnostics.Stopwatch]::StartNew()
+        $data = Get-GiftRadarMonitorData $ApiBase
+        if ($null -ne $data.Growth -and $null -eq $baseline) { $baseline = [long]$data.Growth.total_snapshots }
+        if ($data.Complete) { $lastSuccess = [DateTimeOffset]::Now }
+        if (-not $NoClear) { Clear-Host }
+        Write-GiftRadarMonitor -Data $data -Baseline $baseline -LastSuccess $lastSuccess -Started $started -Interval $RefreshSeconds
+        if ($Once) { break }
+        $remaining = [Math]::Max(0, $RefreshSeconds * 1000 - [int]$cycle.ElapsedMilliseconds)
+        if ($remaining -gt 0) { Start-Sleep -Milliseconds $remaining }
+    } while ($true)
+}
+finally {
+    if ($ownsMutex) { $mutex.ReleaseMutex() }
+    $mutex.Dispose()
+    # Explicit host exit closes a -NoExit window after Ctrl+C, too.
+    if (-not $Once) { $Host.SetShouldExit(0) }
+}

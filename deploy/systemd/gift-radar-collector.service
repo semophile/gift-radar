@@ -1,0 +1,34 @@
+[Unit]
+Description=Gift Radar read-only collectors and local API
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target
+Requires=postgresql.service redis-server.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=giftradar
+Group=giftradar
+WorkingDirectory=/opt/gift-radar/current
+Environment=APP_MODE=paper COLLECTORS_ENABLED=true LEARNING_ENABLED=false
+Environment=USE_VERIFIED_DB_SCOPES=true DISCOVERY_ENABLED=true
+Environment=OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 TZ=UTC
+ExecStart=/opt/gift-radar/venv/bin/python -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000 --workers 1 --log-level warning --no-access-log
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=45
+KillMode=control-group
+MemoryHigh=550M
+MemoryMax=850M
+CPUWeight=200
+IOWeight=200
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StateDirectory=gift-radar
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

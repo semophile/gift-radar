@@ -1,0 +1,76 @@
+{
+  "historical_claims": [
+    {
+      "source_subject": "/gift/plushpepe-456",
+      "status": "Sold",
+      "reported_sale_price": "19999",
+      "currency": "TON",
+      "basis": "public_reported_historical_sale",
+      "event_at": "2026-01-14T17:56:36+00:00",
+      "observed_at": "2026-10-12T10:31:13.173208+00:00",
+      "canonical_gift_id": null,
+      "identity_verified": false,
+      "execution_confirmed": false,
+      "listing_id": null,
+      "ownership_transfer_rows": 5
+    },
+    {
+      "source_subject": "/gift/plushpepe-487",
+      "status": "Sold",
+      "reported_sale_price": "12345",
+      "currency": "TON",
+      "basis": "public_reported_historical_sale",
+      "event_at": "2025-12-06T21:54:12+00:00",
+      "observed_at": "2026-10-12T10:31:14.392456+00:00",
+      "canonical_gift_id": null,
+      "identity_verified": false,
+      "execution_confirmed": false,
+      "listing_id": null,
+      "ownership_transfer_rows": 4
+    }
+  ],
+  "source_quote_proxies": [
+    {
+      "source_subject": "/gift/snakebox-43343",
+      "status": "For sale",
+      "reported_ask_proxy": "4",
+      "currency": "TON",
+      "basis": "public_source_quote_proxy",
+      "observed_at": "2026-10-12T10:31:12.015659+00:00",
+      "canonical_gift_id": null,
+      "identity_verified": false,
+      "listing_id": null,
+      "purchase_available_verified": false,
+      "execution_confirmed": false,
+      "learning_label_eligible": false
+    },
+    {
+      "source_subject": "/gift/lunarsnake-5364",
+      "status": "For sale",
+      "reported_ask_proxy": "4",
+      "currency": "TON",
+      "basis": "public_source_quote_proxy",
+      "observed_at": "2026-10-12T10:31:12.015659+00:00",
+      "canonical_gift_id": null,
+      "identity_verified": false,
+      "listing_id": null,
+      "purchase_available_verified": false,
+      "execution_confirmed": false,
+      "learning_label_eligible": false
+    },
+    {
+      "source_subject": "/gift/lunarsnake-72234",
+      "status": "For sale",
+      "reported_ask_proxy": "4",
+      "currency": "TON",
+      "basis": "public_source_quote_proxy",
+      "observed_at": "2026-10-12T10:31:12.015659+00:00",
+      "canonical_gift_id": null,
+      "identity_verified": false,
+      "listing_id": null,
+      "purchase_available_verified": false,
+      "execution_confirmed": false,
+      "learning_label_eligible": false
+    }
+  ]
+}

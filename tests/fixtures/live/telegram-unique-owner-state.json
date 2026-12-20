@@ -1,0 +1,53 @@
+{
+  "sanitized": true,
+  "source": "telegram",
+  "method": "payments.getUniqueStarGift",
+  "telegram_slug": "victorymedal-10059",
+  "telegram_gift_id": "6030591385931875828",
+  "collection_id": "5830340739074097859",
+  "number": 10059,
+  "observed_at": "2026-10-12T06:19:26.003297+00:00",
+  "ingested_at": "2026-10-12T06:19:26.003464+00:00",
+  "attributes": [
+    {
+      "kind": "model",
+      "source_id": "5208432901997232253",
+      "name": "Pathfinder",
+      "rarity_permille": 30
+    },
+    {
+      "kind": "symbol",
+      "source_id": "5440762122717911802",
+      "name": "Coconut",
+      "rarity_permille": 7
+    },
+    {
+      "kind": "backdrop",
+      "source_id": "56",
+      "name": "Jade Green",
+      "rarity_permille": 15
+    }
+  ],
+  "native_asks": [
+    {
+      "currency": "XTR",
+      "raw_price": "1219",
+      "price": "1219"
+    },
+    {
+      "currency": "TON",
+      "raw_price": "12690000000",
+      "price": "12.69"
+    }
+  ],
+  "owner_changed": false,
+  "quality": {
+    "identity_verified": true,
+    "owner_change_is_sale": false,
+    "offers_possible": true,
+    "auction_execution_ruled_out": false,
+    "availability": "discrete_observation_only_not_continuous_proof",
+    "burned": false
+  },
+  "owner_personal_data_and_fingerprints_exported": false
+}
